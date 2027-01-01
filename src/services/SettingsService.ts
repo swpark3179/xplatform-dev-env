@@ -121,7 +121,7 @@ export class SettingsService {
             const envWindows = { ...(cmd_env?.globalValue || {}) }; // 기존 전역 값 가져오기 (없으면 빈 객체로 초기화)
             envWindows['HTTP_PROXY'] = proxyValue;
             envWindows['HTTPS_PROXY'] = proxyValue;
-            envWindows['NO_PROXY'] = 'localhost,127.0.0.1,::1,70.10.15.*,*.sdsdev.co.kr,qa.shi-api.com,60.101.107.90,60.101.107.57,code.sdsdev.co.kr,sdsdev.co.kr,cicd.sdsdev.co.kr';
+            envWindows['NO_PROXY'] = 'localhost,127.0.0.1,::1,70.10.15.*,70.10.15.0/24,*.sdsdev.co.kr,qa.shi-api.com,60.101.107.90,60.101.107.57,code.sdsdev.co.kr,sdsdev.co.kr,cicd.sdsdev.co.kr';
             await config.update('terminal.integrated.env.windows', envWindows, vscode.ConfigurationTarget.Global);
 
             // 프라이빗 익스텐션 등록
